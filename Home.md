@@ -14,3 +14,9 @@ Welcome to the mp4analyser wiki!
         `finally:`
             `fp.seek(self.start_of_box + self.size)`
 
+and inside the `def box_factory(fp, header, parent):` function in the same file as you are writing
+the class definition.
+
+`elif header.type == '<boxtype':`
+    `the_box = <Boxtype>Box(fp, header, parent)`
+
