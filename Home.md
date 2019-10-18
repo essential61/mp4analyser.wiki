@@ -1,8 +1,8 @@
 ## Adding New Box Classes
 
 1. Paste the following into the python source code file (either iso.py or non-iso.py) and edit `<boxtype>` to match 
-   the box type you are writing a class definition for. Also edit `<Mp4Box|Mp4FullBox>` to inherit from depending on 
-   whether the box incorporates version and header fields 
+   the box type you are writing a class definition for. Also edit `<Mp4Box|Mp4FullBox>` to inherit from the 
+   appropriate superclass depending on whether the box incorporates version and header fields 
 
         `class <BoxType>Box(<Mp4Box|Mp4FullBox>):`
 
@@ -27,9 +27,9 @@
          `        the_box = <BoxType>Box(fp, header, parent)`
 
 
-3. Edit the code inside the `try` block of the class definition to read the data fields appropriate for the box type.
-   Note: Try-Finally has been adopted as a project convention even though it does not really do anything at run-time. 
-   The reasons for using it are:
+3. Edit the code inside the `try` block of the class definition of step 1 to read the data fields appropriate for
+   the box type. <br />
+   Note: `try-finally` has been adopted as a project convention even though it does not really do anything at run-time as there is no `except` clause. The reasons for using it are:
      *  it emphasises that the file pointer must be located at the end of the box on leaving `__init__`.
      *  the mp4 file should parse successfully even when the class definition is incomplete.
      *  it is easy to cast your eye over the source code file and verify that all `__init__` end with the line 
