@@ -1,3 +1,3 @@
 ## Posts
 
-[Adding New Boxes](./Adding New Box Classes.md)
+[Adding New Boxes](./Adding-New-Box-Classes.md)
