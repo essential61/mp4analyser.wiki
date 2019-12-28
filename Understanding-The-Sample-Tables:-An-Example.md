@@ -1,8 +1,10 @@
-![./images/iso_file.png](./images/iso_file.png)
 
-(from ISO/IEC 14496-12 – MPEG-4 Part 12)
 
 This discussion applies to the case where the mp4 file is self-contained, and has an 'mdat' box containing the media data and a 'moov' box containing the metadata that references the media data. 
+
+![./images/iso_file.png](./images/iso_file.png)
+
+(diagram from ISO/IEC 14496-12 – MPEG-4 Part 12)
 
 Annex A. of ISO/IEC 14496-12 – MPEG-4 Part 12 contains a description of how the media data is laid out within the  file as an interleaved set of samples and how the sample table box container (stb1) contains a set of tables that are used to identify the position of individual samples within the file.
 
