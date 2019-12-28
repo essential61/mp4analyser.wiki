@@ -16,5 +16,7 @@ contiguous set of samples for one track
 * **sample:**
 all the data associated with a single timestamp
 
+It is quite possible (and quite common) that a chunk only contains one sample, but it seems to be usual for a chunk to contain n-samples where n is a single or double-digit number.
+
 The data for the example comes from a real file that has two tracks (track 1 is a audio track, track 2 is video track) and an mdat section located at 121915 bytes from the start of the file. 
 
