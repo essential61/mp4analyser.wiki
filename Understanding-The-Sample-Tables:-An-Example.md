@@ -332,7 +332,7 @@ What units are the sample deltas measured in? We find this by looking at the **t
 
 for **track 1** the timescale value is `24000` indicating units of 1/24000th of a second so the duration of all samples in **track 1** is 1024/24000th of a second.
 
-for **track 2** the timescale value is `60` indicating units of 1/60th of a second so the duration of a samples in **track 2** is 1/60th of a second (considering **track 2** is a video track recorded at 60 fps this is not a surprising result.)  
+for **track 2** the timescale value is `60` indicating units of 1/60th of a second so the duration of all samples in **track 2** is 1/60th of a second (considering **track 2** is a video track recorded at 60 fps this is not a surprising result.)  
 
 
 
