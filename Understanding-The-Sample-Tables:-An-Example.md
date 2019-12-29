@@ -26,7 +26,6 @@ Each track has an stbl container and hence it's own set of sample tables.
 Gives a byte offset for each chunk _from the start of the file_.
 
 for **track 1** the start of the table looks like this:
-
 ```
 Has header:
 {"size": 1312, "type": "stco"}
@@ -61,4 +60,64 @@ Has values:
         { "chunk_offset": 1434346 },
 ```
 
-So the first chunk of track 1 (byte offset 121923) starts immediately after the 8 bytes of the mdat header (this is not always the case, sometimes there appears to be some kind of pre-amble at the start of the mdat before the referenced chunks) and is followed by the first chunk of track 2 which in turn is followed by the second chunk of track 1 and so on.
+So the first chunk of track 1 (byte offset 121923) starts immediately after the 8 bytes of the mdat header (this is not always the case, sometimes there appears to be some kind of pre-amble at the start of the mdat before the referenced chunks) and is followed by the first chunk of track 2 which in turn is followed by the second chunk of track 1 and so on. 
+
+
+### stsc: sample to chunk box
+This table is used to work out how many samples a a given chunk contains. 
+
+
+for **track 1** the table looks like this:
+
+```
+Has header:
+{"size": 52, "type": "stsc"}
+
+
+Has values:
+{     "version": 0,
+    "flags": "0x000000",
+    "entry_count": 3,
+    "entry_list": [
+        { "first_chunk": 1,
+            "samples_per_chunk": 12,
+            "samples_description_index": 1 } ,
+        { "first_chunk": 2,
+            "samples_per_chunk": 11,
+            "samples_description_index": 1 } ,
+        { "first_chunk": 324,
+            "samples_per_chunk": 5,
+            "samples_description_index": 1 } 
+    ]
+}
+```
+
+and for **track 2** the start of the table looks like this:
+
+```
+Has header:
+{"size": 1180, "type": "stsc"}
+
+Has values:
+{
+    "version": 0,
+    "flags": "0x000000",
+    "entry_count": 97,
+    "entry_list": [
+        { "first_chunk": 1,
+            "samples_per_chunk": 31,
+            "samples_description_index": 1 },
+        { "first_chunk": 2,
+            "samples_per_chunk": 30,
+            "samples_description_index": 1 },
+        { "first_chunk": 17,
+            "samples_per_chunk": 29,
+            "samples_description_index": 1 },
+        { "first_chunk": 18,
+            "samples_per_chunk": 28,
+            "samples_description_index": 1 },
+```
+
+From this we ascertain that **track 1/chunk 1** contains 12 contiguous samples, **track 1/chunk 2** contains 11 samples and all other **track 1** chunks will contain 5 samples each. 
+
+For **track 2**, **track 2/chunk 1** will contain 31 contiguous samples, **track 2/chunk 2** will contain 30 samples _(as will chunks 3 through to 16)_, **track 2/chunk 17** will contain 29 samples, **track 2/chunk 18** will contain 28 samples and so on.
