@@ -328,11 +328,11 @@ Both tables have exactly one entry. This means that all the samples for each tra
 
 The standard states 'The Decoding Time to Sample Box contains decode time delta's: DT(n+1) = DT(n) + STTS(n) where STTS(n) is the (uncompressed) table entry for sample n.' i.e. the decode time of a given sample is the accumulated time deltas of all preceding samples in the track.
 
-What units are the sample deltas measured in? We find this by looking at the **timescale** value defined in the media header box **mdhd** of the track.
+What units are the sample deltas measured in? We find this by looking at the **timescale** value defined in the media header box, **mdhd** of the track.
 
-for **track 1** the timescale value is `24000` indicating units of 1/24000th of a second so the duration of all samples in **track 1** is 1024/24000th of a second.
+for **track 1** the **timescale** value is `24000` indicating units of 1/24000th of a second so the duration of all samples in **track 1** is 1024/24000th of a second.
 
-for **track 2** the timescale value is `60` indicating units of 1/60th of a second so the duration of all samples in **track 2** is 1/60th of a second (considering **track 2** is a video track recorded at 60 fps this is not a surprising result.)  
+for **track 2** the **timescale** value is `60` indicating units of 1/60th of a second so the duration of all samples in **track 2** is 1/60th of a second (considering **track 2** is a video track recorded at 60 fps this is not a surprising result.)  
 
 
 
