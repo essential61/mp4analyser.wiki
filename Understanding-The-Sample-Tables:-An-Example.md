@@ -277,3 +277,13 @@ Has values:
         { "entry_size": 414 },
         { "entry_size": 8474 },
 ```
+
+**Track 1** seems to be completely made up of small samples all of which are roughly the same size at around 600-700 bytes or so. **Track 2** on the other hand, has a much greater variability in the size in bytes of each sample. If you have any knowledge of MPEG video codecs (in this case it is actually HEVC) you can probably figure out why. You can probably guess the GOP structure as well.
+
+From the **stco** and the **stsc** we know the first 12 samples of **track 1** will be found consecutively in chunk 1 starting at byte position 121923 from the start of the file.
+
+
+
+
+
+ 
