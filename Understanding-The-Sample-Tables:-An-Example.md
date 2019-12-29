@@ -60,7 +60,9 @@ Has values:
         { "chunk_offset": 1434346 },
 ```
 
-So the first chunk of track 1 (byte offset 121923) starts immediately after the 8 bytes of the mdat header (this is not always the case, sometimes there appears to be some kind of pre-amble at the start of the mdat before the referenced chunks) and is followed by the first chunk of track 2 which in turn is followed by the second chunk of track 1 and so on. 
+So the first chunk of **track 1** (byte offset 121923) starts immediately after the 8 bytes of the mdat header (this is not always the case, sometimes there appears to be some kind of pre-amble at the start of the mdat before the referenced chunks) and is followed by the first chunk of **track 2** which in turn is followed by the second chunk of **track 1** and so on. 
+
+**Track 1** comprises 324 chunks and **track 2** 302 chunks so the chunks are not completely interleaved between tracks and some **track 1** chunks are adjacent to other **track 1** chunks 
 
 
 ### stsc: sample to chunk box
