@@ -284,6 +284,47 @@ Has values:
 
 From the **stco** and the **stsc** we know the first 12 samples of **track 1** will be found consecutively in **chunk 1** starting at byte position 121923 from the start of the file.
 
+### stts: decoding time to sample box
+With regard to random access into an AV presentation, an end consumer of the presentation is unlikely to express a desire to see the the 3000th sample of a presentation, much more likely the requirement would be to seek 100 seconds from the start. The stts maps samples to time.
+
+for **track 1** the table looks like this:
+```
+Has header:
+{"size": 24, "type": "stts"}
+
+Has values:
+{
+    "version": 0,
+    "flags": "0x000000",
+    "entry_count": 1,
+    "entry_list": [
+        {
+            "sample_count": 3559,
+            "sample_delta": 1024
+        }
+    ]
+}
+```
+
+and for **track 2** the table looks like this:
+```
+Has header:
+{"size": 24, "type": "stts"}
+
+Has values:
+{
+    "version": 0,
+    "flags": "0x000000",
+    "entry_count": 1,
+    "entry_list": [
+        {
+            "sample_count": 8535,
+            "sample_delta": 1
+        }
+    ]
+}
+```
+
 
 
 
