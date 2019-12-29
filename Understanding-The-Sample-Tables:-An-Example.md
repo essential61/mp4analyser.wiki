@@ -18,7 +18,7 @@ all the data associated with a single timestamp
 
 It is quite possible (and reasonably common) that a chunk only contains one sample, but it seems to be usual for a chunk to contain n-samples where n is a single or double-digit number.
 
-The data for the example comes from a real file that has two tracks (track 1 is a audio track, track 2 is video track) and an mdat section located at 121915 bytes from the start of the file. 
+The data for the example comes from a real file that has two tracks (track 1 is a audio track, track 2 is video track) and an mdat section located at 121915 bytes from the start of the file. The file I used was a actually a test file hevcds_1080p60_Main10_8M.mp4 from GPAC.
 
 Each track has an stbl container and hence it's own set of sample tables.  
 
@@ -324,6 +324,17 @@ Has values:
     ]
 }
 ```
+Both tables have exactly one entry. This means that all the samples for each track have the same duration. The standard does allow for multiple entries in the stts table, but I don't recall ever seeing more than one.
+
+The standard states 'The Decoding Time to Sample Box contains decode time delta's: DT(n+1) = DT(n) + STTS(n) where STTS(n) is the (uncompressed) table entry for sample n.' i.e. the decode time of a given sample is the accumulated time deltas of all preceding samples in the track.
+
+What units are the sample deltas measured in? We find this by looking at the **timescale** value defined in the media header box **mdhd** of the track.
+
+for **track 1** the timescale value is `24000` indicating units of 1/24000th of a second so the duration of all samples in **track 1** is 1024/24000th of a second.
+
+for **track 2** the timescale value is `60` indicating units of 1/60th of a second so the duration of a samples in **track 2** is 1/60th of a second (considering **track 2** is a video track recorded at 60 fps this is not a surprising result.)  
+
+
 
 
 
