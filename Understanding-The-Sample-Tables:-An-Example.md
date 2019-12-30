@@ -334,8 +334,96 @@ for **track 1** the **timescale** value is `24000` indicating units of 1/24000th
 
 for **track 2** the **timescale** value is `60` indicating units of 1/60th of a second so the duration of all samples in **track 2** is 1/60th of a second (considering **track 2** is a video track recorded at 60 fps this is not a surprising result.)  
 
+### Putting it all together
+From the above we can determine the byte and time offsets for the first few chunks and samples within the **mdat**. 
 
-
+<table border="1">
+<tr><th>track/chunk id (from tkhd and stco)</th><th>chunk offset(from stco)</th><th>samples per chunk (from stsc)</th><th>sample size (from stsz)</th><th>sample offset (combining data from stco, stsc and stsz) </th><th>sample time delta (from stts)</th><th>sample time from start in seconds (combining stts with timescale from mdhd)</th></tr>
+<tr><td rowspan ="12">1/1</td><td rowspan ="12">121923</td><td rowspan ="12">12</td><td>682</td><td>121923</td><td>1024</td><td>0.00</td></tr>
+<tr><td>683</td><td>122605</td><td>1024</td><td>0.04</td></tr>
+<tr><td>682</td><td>123288</td><td>1024</td><td>0.09</td></tr>
+<tr><td>683</td><td>123970</td><td>1024</td><td>0.13</td></tr>
+<tr><td>683</td><td>124653</td><td>1024</td><td>0.17</td></tr>
+<tr><td>682</td><td>125336</td><td>1024</td><td>0.21</td></tr>
+<tr><td>683</td><td>126018</td><td>1024</td><td>0.26</td></tr>
+<tr><td>886</td><td>126701</td><td>1024</td><td>0.30</td></tr>
+<tr><td>862</td><td>127587</td><td>1024</td><td>0.34</td></tr>
+<tr><td>786</td><td>128449</td><td>1024</td><td>0.38</td></tr>
+<tr><td>702</td><td>129235</td><td>1024</td><td>0.43</td></tr>
+<tr><td>698</td><td>129937</td><td>1024</td><td>0.47</td></tr>
+<tr><td rowspan ="31">2/1</td><td rowspan ="31">130635</td><td rowspan ="31">31</td><td>532641</td><td>130635</td><td>1</td><td>0.00</td></tr>
+<tr><td>53341</td><td>663276</td><td>1</td><td>0.02</td></tr>
+<tr><td>14903</td><td>716617</td><td>1</td><td>0.03</td></tr>
+<tr><td>6930</td><td>731520</td><td>1</td><td>0.05</td></tr>
+<tr><td>1965</td><td>738450</td><td>1</td><td>0.07</td></tr>
+<tr><td>384</td><td>740415</td><td>1</td><td>0.08</td></tr>
+<tr><td>405</td><td>740799</td><td>1</td><td>0.10</td></tr>
+<tr><td>2383</td><td>741204</td><td>1</td><td>0.12</td></tr>
+<tr><td>433</td><td>743587</td><td>1</td><td>0.13</td></tr>
+<tr><td>522</td><td>744020</td><td>1</td><td>0.15</td></tr>
+<tr><td>9499</td><td>744542</td><td>1</td><td>0.17</td></tr>
+<tr><td>2297</td><td>754041</td><td>1</td><td>0.18</td></tr>
+<tr><td>415</td><td>756338</td><td>1</td><td>0.20</td></tr>
+<tr><td>466</td><td>756753</td><td>1</td><td>0.22</td></tr>
+<tr><td>3349</td><td>757219</td><td>1</td><td>0.23</td></tr>
+<tr><td>506</td><td>760568</td><td>1</td><td>0.25</td></tr>
+<tr><td>557</td><td>761074</td><td>1</td><td>0.27</td></tr>
+<tr><td>86826</td><td>761631</td><td>1</td><td>0.28</td></tr>
+<tr><td>18558</td><td>848457</td><td>1</td><td>0.30</td></tr>
+<tr><td>8331</td><td>867015</td><td>1</td><td>0.32</td></tr>
+<tr><td>2051</td><td>875346</td><td>1</td><td>0.33</td></tr>
+<tr><td>420</td><td>877397</td><td>1</td><td>0.35</td></tr>
+<tr><td>515</td><td>877817</td><td>1</td><td>0.37</td></tr>
+<tr><td>2484</td><td>878332</td><td>1</td><td>0.38</td></tr>
+<tr><td>403</td><td>880816</td><td>1</td><td>0.40</td></tr>
+<tr><td>423</td><td>881219</td><td>1</td><td>0.42</td></tr>
+<tr><td>9043</td><td>881642</td><td>1</td><td>0.43</td></tr>
+<tr><td>2859</td><td>890685</td><td>1</td><td>0.45</td></tr>
+<tr><td>368</td><td>893544</td><td>1</td><td>0.47</td></tr>
+<tr><td>429</td><td>893912</td><td>1</td><td>0.48</td></tr>
+<tr><td>3071</td><td>894341</td><td>1</td><td>0.50</td></tr>
+<tr><td rowspan ="11">1/2</td><td rowspan ="11">897412</td><td rowspan ="11">11</td><td>684</td><td>897412</td><td>1024</td><td>0.51</td></tr>
+<tr><td>713</td><td>898096</td><td>1024</td><td>0.55</td></tr>
+<tr><td>661</td><td>898809</td><td>1024</td><td>0.60</td></tr>
+<tr><td>638</td><td>899470</td><td>1024</td><td>0.64</td></tr>
+<tr><td>653</td><td>900108</td><td>1024</td><td>0.68</td></tr>
+<tr><td>640</td><td>900761</td><td>1024</td><td>0.73</td></tr>
+<tr><td>687</td><td>901401</td><td>1024</td><td>0.77</td></tr>
+<tr><td>633</td><td>902088</td><td>1024</td><td>0.81</td></tr>
+<tr><td>614</td><td>902721</td><td>1024</td><td>0.85</td></tr>
+<tr><td>619</td><td>903335</td><td>1024</td><td>0.90</td></tr>
+<tr><td>649</td><td>903954</td><td>1024</td><td>0.94</td></tr>
+<tr><td rowspan ="30">2/2</td><td rowspan ="30">904603</td><td rowspan ="30">30</td><td>360</td><td>904603</td><td>1</td><td>0.52</td></tr>
+<tr><td>443</td><td>904963</td><td>1</td><td>0.53</td></tr>
+<tr><td>83602</td><td>905406</td><td>1</td><td>0.55</td></tr>
+<tr><td>17848</td><td>989008</td><td>1</td><td>0.57</td></tr>
+<tr><td>8262</td><td>1006856</td><td>1</td><td>0.58</td></tr>
+<tr><td>1783</td><td>1015118</td><td>1</td><td>0.60</td></tr>
+<tr><td>405</td><td>1016901</td><td>1</td><td>0.62</td></tr>
+<tr><td>393</td><td>1017306</td><td>1</td><td>0.63</td></tr>
+<tr><td>2476</td><td>1017699</td><td>1</td><td>0.65</td></tr>
+<tr><td>435</td><td>1020175</td><td>1</td><td>0.67</td></tr>
+<tr><td>453</td><td>1020610</td><td>1</td><td>0.68</td></tr>
+<tr><td>8338</td><td>1021063</td><td>1</td><td>0.70</td></tr>
+<tr><td>2303</td><td>1029401</td><td>1</td><td>0.72</td></tr>
+<tr><td>423</td><td>1031704</td><td>1</td><td>0.73</td></tr>
+<tr><td>384</td><td>1032127</td><td>1</td><td>0.75</td></tr>
+<tr><td>2728</td><td>1032511</td><td>1</td><td>0.77</td></tr>
+<tr><td>403</td><td>1035239</td><td>1</td><td>0.78</td></tr>
+<tr><td>437</td><td>1035642</td><td>1</td><td>0.80</td></tr>
+<tr><td>88092</td><td>1036079</td><td>1</td><td>0.82</td></tr>
+<tr><td>18975</td><td>1124171</td><td>1</td><td>0.83</td></tr>
+<tr><td>9010</td><td>1143146</td><td>1</td><td>0.85</td></tr>
+<tr><td>2161</td><td>1152156</td><td>1</td><td>0.87</td></tr>
+<tr><td>368</td><td>1154317</td><td>1</td><td>0.88</td></tr>
+<tr><td>451</td><td>1154685</td><td>1</td><td>0.90</td></tr>
+<tr><td>2766</td><td>1155136</td><td>1</td><td>0.92</td></tr>
+<tr><td>480</td><td>1157902</td><td>1</td><td>0.93</td></tr>
+<tr><td>425</td><td>1158382</td><td>1</td><td>0.95</td></tr>
+<tr><td>8764</td><td>1158807</td><td>1</td><td>0.97</td></tr>
+<tr><td>2417</td><td>1167571</td><td>1</td><td>0.98</td></tr>
+<tr><td>444</td><td>1169988</td><td>1</td><td>1.00</td></tr>
+</table>
 
 
 
