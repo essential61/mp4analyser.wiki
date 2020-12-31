@@ -60,7 +60,7 @@ Has values:
         { "chunk_offset": 1434346 },
 ```
 
-So the first chunk of **track 1** (byte offset 121923) starts immediately after the 8 bytes of the mdat header (this is not always the case, sometimes there appears to be some kind of pre-amble at the start of the mdat before the referenced chunks) and is followed by the first chunk of **track 2** which in turn is followed by the second chunk of **track 1** and so on. 
+So the first chunk of **track 1** (byte offset 121923) starts immediately after the 8 bytes of the mdat header and is followed by the first chunk of **track 2** which in turn is followed by the second chunk of **track 1** and so on. 
 
 **Track 1** comprises 324 chunks and **track 2** 302 chunks so the chunks are not completely interleaved between tracks and some **track 1** chunks are adjacent to other **track 1** chunks 
 
@@ -280,7 +280,7 @@ Has values:
         { "entry_size": 8474 },
 ```
 
-**Track 1** seems to be completely made up of small samples all of which are roughly the same size at around 600-700 bytes or so. **Track 2** on the other hand, has a much greater variability in the size in bytes of each sample. If you have any knowledge of MPEG video codecs (in this case it is actually HEVC) you can probably figure out why. You can probably guess the GOP structure as well.
+**Track 1** seems to be completely made up of small samples all of which are roughly the same size at around 600-700 bytes or so. **Track 2** on the other hand, has a much greater variability in the size in bytes of each sample. If you have any knowledge of MPEG video codecs (in this case it is actually HEVC) you can probably figure out why, namely I, B and P frames have different compression efficiency. You can probably guess the GOP structure as well.
 
 From the **stco** and the **stsc** we know the first 12 samples of **track 1** will be found consecutively in **chunk 1** starting at byte position 121923 from the start of the file.
 
