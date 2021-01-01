@@ -25,6 +25,7 @@ for fname in file_list:
         continue
 
     # valid ISO bmff files should contain an ftp or styp box at the top-level of the box structure
+    # (of course this doesn't guarantee that the media is actually playable...) 
     if len([box for box in mp4boxtree.child_boxes if box.type == 'ftyp' or box.type == 'styp']):
         print("{0} looks valid iso bmff".format(fname))
         # print box structure
