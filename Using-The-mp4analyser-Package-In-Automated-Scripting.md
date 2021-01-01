@@ -7,7 +7,7 @@ There is only a loose-coupling between the 2 parts and it is quite possible to c
 
 ```
 import glob
-# mp4 is the package that actually parses the mp4 file
+# mp4analyser is the package that actually parses the mp4 file
 import mp4analyser.iso
 
 
